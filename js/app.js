@@ -577,6 +577,34 @@ function updateProgress(speak) {
   lastTotal = total;
   if (speak) announce(`${p.done} of ${p.total} places searched. ${formatMoney(total)} found so far.`);
   updateShare();
+  syncListBar();
+}
+
+/* On phones the receipt sits below the whole form, so keep a way to reach it in view. */
+const onScreen = { form: false, receipt: false };
+
+function syncListBar() {
+  const bar = $('#list-bar');
+  const show = state.states.length > 0 && onScreen.form && !onScreen.receipt;
+  if (show) {
+    const p = progress(items, state.done);
+    const total = totalFound(items, state.found);
+    $('#list-bar-text').textContent = total > 0
+      ? `${p.total} places, ${formatMoney(total)} found`
+      : `${p.total} places to check`;
+  }
+  bar.hidden = !show;
+  document.body.classList.toggle('has-list-bar', show);
+}
+
+function initListBar() {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) onScreen[e.target.id === 'receipt' ? 'receipt' : 'form'] = e.isIntersecting;
+    syncListBar();
+  });
+  io.observe($('#builder-form'));
+  io.observe($('#receipt'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -804,6 +832,7 @@ function init() {
   renderCaps();
   renderSources();
   initActions();
+  initListBar();
   loadAnalytics();
 }
 
