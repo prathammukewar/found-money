@@ -1,15 +1,15 @@
-/* Found Money. Receipt paper, money green, highlighter yellow. */
+/* Found Money. White receipts on ledger green, one highlighter yellow. */
 
 :root {
-  --bg: #f4efe3;
-  --bg-deep: #ebe3cf;
-  --paper: #fffdf7;
-  --paper-2: #f7f2e6;
-  --ink: #16160f;
-  --ink-soft: #454235;
-  --ink-faint: #5f5b4b;
-  --rule: #d6ccb4;
-  --rule-strong: #b9ad90;
+  --bg: #eef4ef;
+  --bg-deep: #e0eae2;
+  --paper: #ffffff;
+  --paper-2: #f3f7f4;
+  --ink: #10201a;
+  --ink-soft: #38483f;
+  --ink-faint: #55655c;
+  --rule: #cfdcd3;
+  --rule-strong: #a3b5a9;
   --green: #0a6b3b;
   --green-deep: #06482a;
   --on-green: #ffffff;
@@ -20,8 +20,8 @@
   --red-soft: #fbe3df;
   --focus: #0b57d0;
   --mark-bg: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%);
-  --shadow: 0 1px 0 rgba(60, 45, 10, 0.05), 0 18px 40px -18px rgba(60, 45, 10, 0.35);
-  --receipt-shadow: drop-shadow(0 18px 24px rgba(60, 45, 10, 0.18)) drop-shadow(0 2px 2px rgba(60, 45, 10, 0.08));
+  --shadow: 0 1px 0 rgba(10, 45, 28, 0.05), 0 18px 40px -18px rgba(10, 45, 28, 0.35);
+  --receipt-shadow: drop-shadow(0 18px 24px rgba(10, 45, 28, 0.18)) drop-shadow(0 2px 2px rgba(10, 45, 28, 0.08));
   --radius: 14px;
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -150,11 +150,13 @@ h3 {
   margin: 0;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  font-size: 1.2rem;
+  font-weight: 650;
 }
 
 h2 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  font-weight: 800;
+  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  font-weight: 700;
 }
 
 h3 {
@@ -209,26 +211,24 @@ p {
   gap: 0.45em;
   min-height: 48px;
   padding: 0.7em 1.25em;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
+  border-radius: 10px;
+  border: 1px solid var(--rule-strong);
   background: transparent;
   color: var(--ink);
-  font: 700 1rem/1.1 var(--font-display);
+  font: 650 1rem/1.1 var(--font-display);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn:hover {
   color: var(--ink);
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 var(--ink);
+  background: var(--paper-2);
 }
 
 .btn:active {
-  transform: translateY(1px);
-  box-shadow: none;
+  transform: scale(0.985);
 }
 
 .btn-primary {
@@ -239,7 +239,7 @@ p {
 
 .btn-primary:hover {
   color: var(--on-green);
-  box-shadow: 0 3px 0 var(--ink);
+  background: var(--green-deep);
 }
 
 .btn-ghost {
@@ -253,7 +253,7 @@ p {
 
 .btn-danger:hover {
   color: var(--red);
-  box-shadow: 0 3px 0 var(--red);
+  background: var(--red-soft);
 }
 
 .btn-small {
@@ -262,10 +262,10 @@ p {
   font-size: 0.95rem;
 }
 
-/* ---------- Top bar + tape ---------- */
+/* ---------- Top bar ---------- */
 
 .topbar {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
   background: var(--bg);
 }
 
@@ -302,19 +302,10 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 0.8rem/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 500 0.85rem/1.2 var(--font-display);
   color: var(--ink-soft);
 }
 
-.checked-pill .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px var(--mint);
-}
 
 .theme-toggle {
   width: 44px;
@@ -323,8 +314,8 @@ p {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--paper);
+  border: 0;
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
 }
@@ -355,40 +346,6 @@ p {
   }
 }
 
-.tape {
-  background: var(--green);
-  color: var(--on-green);
-  overflow: hidden;
-  border-bottom: 2px solid var(--ink);
-  font: 700 0.85rem/1 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.tape-track {
-  display: flex;
-  width: max-content;
-  animation: tape 60s linear infinite;
-}
-
-.tape-track span {
-  padding: 12px 0;
-  white-space: nowrap;
-}
-
-.tape-track span::after {
-  content: '$';
-  display: inline-block;
-  margin: 0 18px;
-  color: var(--marker);
-}
-
-@keyframes tape {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Hero ---------- */
 
 .hero {
@@ -401,36 +358,6 @@ p {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 72px);
   align-items: center;
-}
-
-.eyebrow,
-.kicker {
-  display: inline-block;
-  font: 700 0.8rem/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  background: var(--marker);
-  color: var(--on-marker);
-  padding: 6px 10px;
-  border-radius: 4px;
-  margin-bottom: 18px;
-  transform: rotate(-1deg);
-}
-
-.kicker-red {
-  background: var(--red);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .kicker-red {
-  color: #1a0503;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .kicker-red {
-    color: #1a0503;
-  }
 }
 
 .hero h1 {
@@ -602,8 +529,8 @@ p {
   margin: clamp(36px, 6vw, 64px) 0 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .stats li {
@@ -654,7 +581,7 @@ p {
 
 .noscript {
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   padding: 16px;
   border-radius: var(--radius);
 }
@@ -664,8 +591,6 @@ p {
 .workspace-section {
   padding: clamp(48px, 7vw, 88px) 0;
   background: var(--bg-deep);
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
   outline: none;
 }
 
@@ -695,7 +620,6 @@ p {
   color: var(--bg);
   border-radius: var(--radius);
   padding: 22px 22px 24px;
-  box-shadow: 6px 6px 0 var(--green);
 }
 
 .tally p {
@@ -705,21 +629,19 @@ p {
 :root[data-theme='dark'] .tally {
   background: var(--paper-2);
   color: var(--ink);
-  border: 2px solid var(--rule-strong);
+  border: 1px solid var(--rule-strong);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .tally {
     background: var(--paper-2);
     color: var(--ink);
-    border: 2px solid var(--rule-strong);
+    border: 1px solid var(--rule-strong);
   }
 }
 
 .tally-label {
-  font: 700 0.8rem/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font: 600 0.95rem/1.2 var(--font-display);
   color: var(--marker);
 }
 
@@ -748,11 +670,11 @@ p {
 
 .tally .btn-primary:hover {
   color: var(--on-marker);
-  box-shadow: 0 3px 0 var(--green);
+  background: var(--marker);
 }
 
 .step {
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
   background: var(--paper);
   padding: 18px 18px 20px;
@@ -804,9 +726,7 @@ p {
 
 .field-label {
   display: block;
-  font: 700 0.8rem/1.3 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 600 0.95rem/1.3 var(--font-display);
   margin: 0 0 6px;
   color: var(--ink);
 }
@@ -831,7 +751,7 @@ input[type='text'],
 textarea {
   width: 100%;
   min-height: 48px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 12px;
   background: var(--bg);
   color: var(--ink);
@@ -981,7 +901,7 @@ textarea {
   width: 24px;
   height: 24px;
   margin: 0;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 6px;
   background: var(--paper);
   display: grid;
@@ -1037,7 +957,7 @@ textarea {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   background: var(--bg);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 14px;
   padding: 4px;
   margin-bottom: 10px;
@@ -1153,7 +1073,7 @@ textarea {
 
 .meter {
   height: 14px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 999px;
   overflow: hidden;
   background: repeating-linear-gradient(90deg, var(--paper) 0 8px, var(--paper-2) 8px 10px);
@@ -1164,7 +1084,7 @@ textarea {
   height: 100%;
   width: 0;
   background: var(--green);
-  transition: width 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+  transition: width 0.35s ease-out;
 }
 
 .r-progress-text {
@@ -1273,8 +1193,6 @@ textarea {
   margin: 2px 0 6px;
   font-size: 0.78rem;
   color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .item-what {
@@ -1285,9 +1203,7 @@ textarea {
 
 .badge {
   display: inline-block;
-  font: 700 0.72rem/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 600 0.8rem/1.2 var(--font-display);
   padding: 4px 8px;
   border-radius: 4px;
   margin: 0 0 8px;
@@ -1360,7 +1276,7 @@ textarea {
   gap: 6px;
   min-height: 44px;
   padding: 0 4px 0 12px;
-  border: 2px solid var(--rule-strong);
+  border: 1px solid var(--rule-strong);
   border-radius: 10px;
   background: var(--bg);
   font-size: 0.85rem;
@@ -1438,7 +1354,7 @@ textarea {
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 6px;
   font-weight: 700;
   line-height: 1;
@@ -1457,9 +1373,7 @@ textarea {
 
 .details dt {
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: var(--ink-soft);
   margin-top: 10px;
 }
@@ -1587,7 +1501,7 @@ textarea {
   align-items: start;
 }
 
-.share-intro > p:not(.kicker) {
+.share-intro > p {
   font-size: 1.1rem;
   color: var(--ink-soft);
   margin-top: 14px;
@@ -1633,7 +1547,7 @@ textarea {
   height: auto;
   margin-inline: auto;
   border-radius: 18px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   transform: rotate(-1.5deg);
   box-shadow: var(--shadow);
   background: var(--green-deep);
@@ -1651,7 +1565,7 @@ textarea {
 .family-section {
   padding: clamp(56px, 8vw, 104px) 0;
   background: var(--bg-deep);
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .family-grid,
@@ -1664,7 +1578,7 @@ textarea {
 
 .panel {
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
   padding: 22px;
 }
@@ -1678,7 +1592,8 @@ textarea {
 }
 
 .panel-strong {
-  box-shadow: 6px 6px 0 var(--green);
+
+  border-color: var(--green);
 }
 
 .steps,
@@ -1747,13 +1662,13 @@ textarea {
 .scam-section {
   position: relative;
   padding: 0 0 clamp(56px, 8vw, 104px);
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .caution {
   height: 18px;
   background: repeating-linear-gradient(-45deg, var(--marker) 0 16px, #16160f 16px 32px);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   margin-bottom: clamp(48px, 7vw, 88px);
 }
 
@@ -1796,11 +1711,9 @@ textarea {
 
 .caps th {
   text-align: left;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.85rem;
   color: var(--ink-soft);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   padding: 6px 4px;
 }
 
@@ -1818,7 +1731,6 @@ textarea {
 
 .states-section {
   padding: clamp(56px, 8vw, 104px) 0;
-  border-top: 2px solid var(--ink);
   background: var(--bg-deep);
 }
 
@@ -1843,17 +1755,17 @@ textarea {
   min-height: 44px;
   padding: 14px 16px;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .dir-card:hover {
   color: var(--ink);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--green);
+  border-color: var(--green);
+  background: var(--paper-2);
 }
 
 .dir-name {
@@ -1894,7 +1806,7 @@ textarea {
 
 .sources-section {
   padding: clamp(48px, 7vw, 80px) 0;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .sources-section h2 {
@@ -1945,8 +1857,6 @@ textarea {
 .footer-checked {
   margin-left: auto !important;
   font: 500 0.8rem/1.3 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   opacity: 0.85;
 }
 
@@ -1997,7 +1907,6 @@ textarea {
     background: var(--ink);
     color: var(--bg);
     border-radius: var(--radius);
-    box-shadow: 4px 4px 0 var(--green);
     font: 600 0.95rem/1.3 var(--font-mono);
     text-decoration: none;
   }
@@ -2155,7 +2064,6 @@ textarea {
 
 @media print {
   .topbar,
-  .tape,
   .hero,
   .builder,
   .share-section,

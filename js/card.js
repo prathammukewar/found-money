@@ -223,7 +223,8 @@ export function drawCard(canvas, { totalCents = 0, placesChecked = 0, siteLabel 
 
   const ruleY = Math.max(l3y + s3 + 56, ry + 700);
   dashed(ctx, left, right, ruleY);
-  leaderLine(ctx, 'PLACES CHECKED', String(checked), left, right, ruleY + 70);
+  const start = !found && checked === 0;
+  leaderLine(ctx, start ? 'TIME IT TAKES' : 'PLACES CHECKED', start ? '20 MIN' : String(checked), left, right, ruleY + 70);
   leaderLine(ctx, 'FINDER FEES PAID', '$0.00', left, right, ruleY + 124);
   dashed(ctx, left, right, ruleY + 168);
 

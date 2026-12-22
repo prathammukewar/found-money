@@ -191,8 +191,24 @@ export function shareText(totalCents, placesChecked, siteUrl) {
     return `I just found ${formatMoney(totalCents, { short: true })} sitting in official state and federal databases. Checking cost $0. Check yours: ${siteUrl}`;
   }
   const n = Math.max(0, placesChecked | 0);
+  if (n === 0) {
+    return `1 in 7 people have unclaimed money sitting with a state. This free checklist has the official places to look, and it takes about 20 minutes: ${siteUrl}`;
+  }
   const places = n === 1 ? '1 official place' : `${n} official places`;
   return `I just checked ${places} for unclaimed money with my name on it. 1 in 7 people have some, and checking is free. Takes about 20 minutes: ${siteUrl}`;
+}
+
+/** States named in a link like #ohio, #OH or #new-york,pa. Anything else is ignored, so #share still works. */
+export function statesFromHash(hash) {
+  let text;
+  try {
+    text = decodeURIComponent(String(hash || '').replace(/^#/, ''));
+  } catch {
+    return [];
+  }
+  const slug = (t) => t.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  const codes = text.split(',').map(slug).filter(Boolean).map((t) => STATES.find((s) => s.code.toLowerCase() === t || slug(s.name) === t));
+  return codes.every(Boolean) ? normalizeStates(codes.map((s) => s.code)) : [];
 }
 
 export function parentsText(siteUrl) {

@@ -6,6 +6,8 @@ Pick every state you've lived, worked or banked in, answer a few yes/no question
 
 Live: https://prathammukewar.github.io/found-money/
 
+A link can start the list with a state already picked: `https://prathammukewar.github.io/found-money/#ohio`, or several with commas (`#new-york,pa`).
+
 ## What it doesn't do
 
 It never searches anything for you, never asks for a Social Security number, and never sends what you type anywhere. States, names, checkmarks and amounts stay in your browser's localStorage. The share card shows a dollar total and a count, nothing else.

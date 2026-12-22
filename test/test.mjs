@@ -26,6 +26,7 @@ import {
   totalMinutes,
   progress,
   shareText,
+  statesFromHash,
   parentsText,
 } from '../js/checklist.js';
 import { buildIcs, foldLine, nextReminderDate, escapeText } from '../js/ics.js';
@@ -256,6 +257,21 @@ test('progress counts only true, on-list items', () => {
   assert.equal(p.done, 2);
   assert.equal(p.total, list.length);
   assert.equal(progress([], {}).pct, 0);
+});
+
+test('share text before anything is ticked does not say 0 places', () => {
+  const t0 = shareText(0, 0, 'https://x.test/');
+  assert.ok(!/\b0\b/.test(t0), t0);
+  assert.ok(t0.endsWith('https://x.test/'));
+});
+
+test('a link can start the list with states picked', () => {
+  assert.deepEqual(statesFromHash('#ohio'), ['OH']);
+  assert.deepEqual(statesFromHash('#OH'), ['OH']);
+  assert.deepEqual(statesFromHash('#new-york,pa').sort(), ['NY', 'PA']);
+  assert.deepEqual(statesFromHash('#New%20York'), ['NY']);
+  for (const s of STATES) assert.deepEqual(statesFromHash(`#${s.name}`), [s.code], s.name);
+  for (const h of ['', '#', '#builder', '#share', '#scams', '#states', '#family', '#main', '#ohio,share', '#%E0%A4%A']) assert.deepEqual(statesFromHash(h), [], h);
 });
 
 test('share text never includes names or states', () => {

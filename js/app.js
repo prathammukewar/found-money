@@ -8,6 +8,7 @@ import {
   totalFound,
   progress,
   shareText,
+  statesFromHash,
   parentsText,
   normalizeNames,
   normalizeStates,
@@ -815,6 +816,9 @@ function syncAll() {
 }
 
 function init() {
+  // A link like #ohio starts the list with that state already picked.
+  const linked = statesFromHash(location.hash);
+  if (linked.length) state.states = normalizeStates([...state.states, ...linked]);
   initTheme();
   renderConfigLinks();
   renderStateOptions();
@@ -833,6 +837,7 @@ function init() {
   renderSources();
   initActions();
   initListBar();
+  if (linked.length) requestAnimationFrame(() => $('#builder').scrollIntoView({ behavior: 'instant', block: 'start' }));
   loadAnalytics();
 }
 
